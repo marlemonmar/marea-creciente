@@ -25,101 +25,103 @@ var WHATSAPP = "528129171483";
     return String(path).split("/").pop().replace(/\.html$/, "");
   }
 
-  /* ---------- piezas compartidas (blog) ---------- */
-  var SYMBOLS =
-    '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-    '<symbol id="nut" viewBox="0 0 64 64">' +
-    '<path d="M32 4C48 4 59 16 59 31C59 47 48 60 32 60C16 60 5 47 5 31C5 16 16 4 32 4Z" fill="#B97A3E"/>' +
-    '<path d="M32 4C16 4 5 16 5 31C5 40 9 48 15 53C11 44 11 28 20 17C24 12 28 8 32 4Z" fill="#D49A5C"/>' +
-    '<path d="M32 5C25 19 39 43 32 59" fill="none" stroke="#5E3A17" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<path d="M17 19C21 23 22 29 21 35M47 19C43 23 42 29 43 35M16 41C20 43 22 47 22 51M48 41C44 43 42 47 42 51" fill="none" stroke="#7A4C20" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>' +
-    '</symbol>' +
-    '<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.25 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol>' +
-    '<clipPath id="clipLogo"><circle cx="32" cy="32" r="31"/></clipPath>' +
-    '</defs></svg>';
-
-  var SHORE =
-    '<div class="shore" aria-hidden="true">' +
-    '<svg class="wave b" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0Z"/></svg>' +
-    '<svg class="wave" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 74Q150 40 300 74T600 74T900 74T1200 74T1500 74T1800 74T2100 74T2400 74V120H0Z"/></svg>' +
-    '</div>';
-
-  var LOGO =
-    '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#0B4258"/>' +
-    '<g clip-path="url(#clipLogo)"><use href="#nut" x="10" y="2" width="44" height="44"/>' +
-    '<path d="M0 40Q8 34 16 40T32 40T48 40T64 40V64H0Z" fill="#3AA3C2" opacity=".85"/>' +
-    '<path d="M0 48Q8 42 16 48T32 48T48 48T64 48V64H0Z" fill="#0F6A85" opacity=".95"/></g></svg>';
-
-  var esLanding = !!document.getElementById("inicio");
-
-  if (!esLanding) {
-    // símbolos
-    if (!document.getElementById("nut")) {
-      document.body.insertAdjacentHTML("afterbegin", SYMBOLS);
-    }
-    // cabecera
-    var header =
-      '<header class="hero mini"><div class="wrap"><nav class="nav" aria-label="Principal">' +
-      '<a class="brand" href="' + root + 'index.html" aria-label="Marea Creciente, inicio">' + LOGO + '<span class="brand-text"><span>Marea Creciente</span><small>Asesorías de matemáticas </small></span></a>' +
-      '<div class="navlinks">' +
-      '<a class="navlink" href="' + root + 'index.html#niveles">Asesorías</a>' +
-      '<a class="navlink" href="' + root + 'blog/">Blog</a>' +
-      '<a class="btn js-wa" href="#" data-msg="Hola, vi Marea Creciente y quiero info sobre las asesorías.">' +
-      '<svg aria-hidden="true"><use href="#wa"/></svg><span>Escríbenos por WhatsApp</span></a>' +
-      '</div></nav></div>' + SHORE + '</header>';
-    var sym = document.querySelector("body > svg");
-    sym.insertAdjacentHTML("afterend", header);
-    // pie
-    document.body.insertAdjacentHTML(
-      "beforeend",
-      '<footer class="site-foot">Marea Creciente · Asesorías de matemáticas en línea · © ' +
-        new Date().getFullYear() + "</footer>"
-    );
+  function plano(t) {
+    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   }
 
-  /* ---------- medidor de marea ---------- */
-  if (!document.querySelector(".gauge")) {
-    document.body.insertAdjacentHTML("beforeend", '<div class="gauge" aria-hidden="true"><i></i></div>');
+  /* ---------- barra, dibujos y pie de las páginas del blog ----------
+     Si cambias la barra, los dibujos o el pie en index.html, cámbialos también aquí. */
+  if (!document.getElementById("inicio")) {
+    document.body.classList.add("b");
+    document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="mano" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.25 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol>
+<symbol id="nuez" viewBox="0 0 100 100"><path d="M50 10C74 9 88 28 87 50C86 74 70 91 50 91C29 91 13 74 13 50C13 27 27 11 50 10ZM51 10C44 30 58 62 49 91M29 25C37 32 31 42 38 48M22 51C31 54 28 64 36 70M71 24C63 32 70 41 62 47M79 53C69 56 73 66 64 72"/></symbol>
+</defs></svg>
+<header class="barra">
+  <a class="marca" href="${root}index.html#inicio"><svg class="d" aria-hidden="true"><use href="#nuez"/></svg><span class="brand-text"><span>Marea Creciente</span><small>Asesorías de matemáticas en línea.</small></span></a>
+  <nav aria-label="Principal">
+    <a href="${root}index.html#idea" style="--c:var(--sol)">La idea</a><a href="${root}index.html#niveles" style="--c:var(--cielo)">Niveles</a><a href="${root}index.html#como" style="--c:var(--alga)">Cómo funciona</a><a href="${root}index.html#quienes" style="--c:var(--coral)">Nosotros</a><a class="aqui" href="${root}blog/" style="--c:var(--lila)">Blog</a>
+  </nav>
+  <a class="btn js-wa" aria-label="Escríbenos por WhatsApp" href="https://wa.me/528129171483" data-msg="Hola, vi Marea Creciente y quiero info sobre las asesorías."><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+</header>`);
+    document.body.insertAdjacentHTML("beforeend", `<footer class="final">
+  <svg class="orilla" viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1c78a6" d="M0 44C180 -6 330 74 560 36S960 6 1160 52S1460 60 1600 18V90H0Z"/><path fill="#dfeaf2" d="M0 58C180 12 330 86 560 50S960 22 1160 66S1460 74 1600 32V90H0Z"/><path fill="#050a16" d="M0 68C180 24 330 94 560 60S960 32 1160 76S1460 82 1600 42V91H0Z"/></svg>
+  <div class="ancho blanco">
+    <h2>Queremos llevar las matemáticas a tu alcance.</h2>
+    <p>Escríbenos, cuéntanos qué se te complica o qué te interesa y vemos cómo ayudarte. Sin compromiso.</p>
+    <div class="fila"><a class="btn js-wa" href="https://wa.me/528129171483" data-msg="Hola, vi Marea Creciente y me interesa una asesoría de ____ (nivel: ____)."><svg aria-hidden="true"><use href="#wa"/></svg>Escríbenos por WhatsApp</a><span id="numtext"></span></div>
+    <small>Marea Creciente · Asesorías de matemáticas en línea<br>© 2026</small>
+  </div>
+</footer>`);
+    var barra = document.querySelector(".barra nav");
+    barra.scrollLeft = barra.scrollWidth;
   }
-  var gauge = document.querySelector(".gauge");
-  function nivel() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    var f = h > 0 ? window.scrollY / h : 0;
-    gauge.style.setProperty("--lvl", 6 + Math.max(0, Math.min(1, f)) * 94 + "%");
-  }
-  window.addEventListener("scroll", nivel, { passive: true });
-  window.addEventListener("resize", nivel);
-  nivel();
 
-  /* ---------- tarjetas de artículos ---------- */
-  function tarjeta(p, base) {
-    var chips = (p.etiquetas || [])
-      .map(function (e) { return '<span class="chip">' + esc(e) + "</span>"; })
-      .join("");
-    return (
-      '<a class="postcard" href="' + esc(base + p.archivo) + '">' +
-      '<span class="meta">' + esc(fechaBonita(p.fecha)) + "</span>" +
-      "<h3>" + esc(p.titulo) + "</h3>" +
-      "<p>" + esc(p.resumen) + "</p>" +
-      (chips ? '<span class="chips">' + chips + "</span>" : "") +
-      "</a>"
-    );
+  /* ---------- la marea: el agua sube y la nuez se abre sola al final ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  const nivel = $('nivel');
+  const marea = () => {
+    const v = +nivel.value, a = Math.max(0, (v - 55) / 45);
+    $('agua').setAttribute('transform', `translate(0 ${300 - v * 2.35})`);
+    $('izq').setAttribute('transform', `translate(${-46 * a} ${4 * a}) rotate(${-20 * a} 200 292)`);
+    $('der').setAttribute('transform', `translate(${46 * a} ${4 * a}) rotate(${20 * a} 200 292)`);
+    $('dice').textContent = v < 15 ? 'la nuez, cerrada' : v < 40 ? 'el agua llega despacio' : v < 62 ? 'la cáscara se ablanda' : v < 92 ? 'empieza a ceder' : 'y se abre sola';
+  };
+  if (nivel) {
+    nivel.addEventListener('input', marea);
+    marea();
   }
 
-  // Portada: últimos 3
-  var latest = document.getElementById("latest");
+  // Separador de la sección en la que vas
+  const tabs = [...document.querySelectorAll('.barra nav a')];
+  const vista = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('aqui', (e.target.id === 'blog' ? /blog\/$/.test(t.pathname) && !t.hash : t.hash === '#' + e.target.id)));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => vista.observe(s));
+
+  /* ---------- portada: últimos 3 artículos ---------- */
+  var latest = $("latest");
   if (latest && posts.length) {
-    latest.innerHTML = posts.slice(0, 3).map(function (p) { return tarjeta(p, root + "blog/"); }).join("");
-    var sec = document.getElementById("blog");
-    if (sec) sec.hidden = false;
+    latest.innerHTML = posts.slice(0, 3).map(function (p) {
+      return '<article><small>' + esc(fechaBonita(p.fecha)) + '</small><h3><a href="' + esc(root + "blog/" + p.archivo) + '">' + esc(p.titulo) + "</a></h3><p>" +
+        esc(p.resumen) + '</p><span class="maq">' + esc((p.etiquetas || []).join(", ")) + "</span></article>";
+    }).join("");
+    $("blog").hidden = false;
   }
 
-  // Índice del blog: todos
-  var all = document.getElementById("all");
-  if (all) {
-    all.innerHTML = posts.length
-      ? posts.map(function (p) { return tarjeta(p, ""); }).join("")
-      : '<p class="empty">Todavía no hay artículos. Pronto subimos el primero.</p>';
+  /* ---------- índice del blog: buscador, etiquetas y lista por año ---------- */
+  var lista = $("lista");
+  if (lista) {
+    var tag = "";
+    var etiquetas = posts.reduce(function (a, p) { return a.concat(p.etiquetas || []); }, [])
+      .filter(function (e, i, a) { return a.indexOf(e) === i; })
+      .sort(function (a, b) { return a.localeCompare(b, "es"); });
+    document.querySelector(".filtros").hidden = !posts.length;
+    $("etq").innerHTML = [""].concat(etiquetas).map(function (e) {
+      return '<button type="button" data-t="' + esc(e) + '" aria-pressed="' + (e === tag) + '">' + esc(e || "Todos") + "</button>";
+    }).join("");
+    var pinta = function () {
+      var q = plano($("busca").value.trim()), anio = "";
+      lista.innerHTML = posts.filter(function (p) {
+        return (!tag || (p.etiquetas || []).indexOf(tag) >= 0) && plano([p.titulo, p.resumen, p.autor].join(" ")).indexOf(q) >= 0;
+      }).map(function (p) {
+        var a = p.fecha.slice(0, 4), cab = a === anio ? "" : '<h2 class="anio">' + esc(a) + "</h2>";
+        anio = a;
+        var f = new Date(p.fecha + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+        return cab + '<article class="art"><time datetime="' + esc(p.fecha) + '">' + esc(f) + '</time><h3><a href="' + esc(p.archivo) + '">' + esc(p.titulo) + "</a></h3><p>" +
+          esc(p.resumen) + "</p><small>" + esc([p.autor, (p.etiquetas || []).join(", ")].filter(Boolean).join(" · ")) + "</small></article>";
+      }).join("") || '<p class="nada">' + (posts.length ? "No encontramos artículos con eso. Prueba con otra palabra o etiqueta." : "Todavía no hay artículos. Pronto subimos el primero.") + "</p>";
+    };
+    $("busca").addEventListener("input", pinta);
+    $("etq").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      tag = b.dataset.t;
+      document.querySelectorAll("#etq button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      pinta();
+    });
+    pinta();
   }
 
   /* ---------- página de un artículo ---------- */

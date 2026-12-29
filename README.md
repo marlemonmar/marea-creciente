@@ -17,9 +17,13 @@ blog/img/<articulo>/   Imágenes (una carpeta por artículo)
 
 ## Cambiar el número de WhatsApp
 
-Está en un solo lugar: la primera línea de `js/site.js` (`var WHATSAPP`). Formato: `52` + 10 dígitos, sin espacios ni `+`. Ejemplo: `525512345678`.
+Está en `js/site.js` (`var WHATSAPP`), que lo pone en todos los botones. Formato: `52` + 10 dígitos, sin espacios ni `+`. Ejemplo: `525512345678`.
 
 Mientras diga `52XXXXXXXXXX`, los botones abren WhatsApp sin número.
+
+## Cambiar la barra o el pie
+
+La portada los tiene en `index.html` y las páginas del blog los toman de `js/site.js`. Si cambias uno, cambia el otro.
 
 ## Subir un artículo nuevo
 
